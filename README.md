@@ -1,5 +1,7 @@
 # ESP-NN
 
+> **Fork note:** this fork of [espressif/esp-nn](https://github.com/espressif/esp-nn) is used by [esphome-waveshare-s3-audio-va](https://github.com/rgitha/esphome-waveshare-s3-audio-va). Branch per-task-scratch is esp-nn 1.5.0 with the ESP32-S3 kernels' scratch buffer pointers kept per task (thread-local), so models can run on several tasks at the same time (one microWakeWord instance per core); `esp_nn.h` defines `ESP_NN_PER_TASK_SCRATCH`. The original is [espressif/esp-nn](https://github.com/espressif/esp-nn).
+
 [![Component Registry](https://components.espressif.com/components/espressif/esp-nn/badge.svg)](https://components.espressif.com/components/espressif/esp-nn)
 [![CI](https://github.com/espressif/esp-nn/actions/workflows/ci.yml/badge.svg)](https://github.com/espressif/esp-nn/actions/workflows/ci.yml)
 
