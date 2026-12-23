@@ -14,6 +14,10 @@
 
 #pragma once
 
+// rgitha/esp-nn fork: the ESP32-S3 kernels keep their scratch buffer pointers per task
+// (thread-local), so models may run on several tasks at the same time.
+#define ESP_NN_PER_TASK_SCRATCH 1
+
 #if defined(CONFIG_NN_OPTIMIZED)
 // select apt optimisations
 // ESP32-S31 shares the P4 PIE/SIMD ISA, so it reuses the ESP32-P4 kernels

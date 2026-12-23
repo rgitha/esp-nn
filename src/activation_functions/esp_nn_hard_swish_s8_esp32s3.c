@@ -29,7 +29,9 @@ extern void esp_nn_hard_swish_s8_ansi(const int8_t *input,
                                        const int32_t output_mult_exp,
                                        const int16_t output_zero_point);
 
-static int8_t *hard_swish_scratch = NULL;
+/* Per task (thread-local): models invoked from tasks on both cores at once each keep
+ * their own scratch buffer, which the caller sets just before each call. */
+static __thread int8_t *hard_swish_scratch = NULL;
 
 int32_t esp_nn_get_hard_swish_scratch_size_esp32s3(void)
 {

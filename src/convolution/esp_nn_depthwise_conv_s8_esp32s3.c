@@ -11,9 +11,11 @@
 #include <esp_nn_ansi_headers.h>
 #include <esp_nn_multicore.h>
 
-static int16_t *scratch_buffer = NULL;
-static uint8_t *preferred_scratch_buffer = NULL;
-static size_t preferred_scratch_size = 0;
+/* Per task (thread-local): models invoked from tasks on both cores at once each keep
+ * their own scratch buffer, which the caller sets just before each call. */
+static __thread int16_t *scratch_buffer = NULL;
+static __thread uint8_t *preferred_scratch_buffer = NULL;
+static __thread size_t preferred_scratch_size = 0;
 
 extern void esp_nn_depthwise_conv_s16_mult8_3x3_esp32s3(const int16_t *input_data,
                                                         const uint16_t input_wd,

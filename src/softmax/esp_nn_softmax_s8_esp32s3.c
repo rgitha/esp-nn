@@ -12,7 +12,9 @@
 #include "softmax_common.h"
 #include <esp_nn_ansi_headers.h>
 
-static int32_t *scratch_buf_s3 = NULL;
+/* Per task (thread-local): models invoked from tasks on both cores at once each keep
+ * their own scratch buffer, which the caller sets just before each call. */
+static __thread int32_t *scratch_buf_s3 = NULL;
 
 void esp_nn_set_softmax_scratch_buf_esp32s3(void *buffer)
 {

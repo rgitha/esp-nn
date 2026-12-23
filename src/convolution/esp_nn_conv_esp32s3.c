@@ -123,9 +123,11 @@ extern void esp_nn_conv_s8_1x1(const int8_t *input,
 #define CONV_HEAP_CHECK(tag)
 #endif
 
-static int16_t *scratch_buffer = NULL;
-static uint8_t *preferred_scratch_buffer = NULL;
-static size_t preferred_scratch_size = 0;
+/* Per task (thread-local): models invoked from tasks on both cores at once each keep
+ * their own scratch buffer, which the caller sets just before each call. */
+static __thread int16_t *scratch_buffer = NULL;
+static __thread uint8_t *preferred_scratch_buffer = NULL;
+static __thread size_t preferred_scratch_size = 0;
 
 extern void esp_nn_conv_s8_mult8_1x1_esp32s3(
                 const int8_t *input_data,
